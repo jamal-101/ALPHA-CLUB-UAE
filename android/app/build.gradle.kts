@@ -32,7 +32,7 @@ android {
         applicationId = "com.alphaclub.app"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
-        versionCode = 12
+        versionCode = 13
         versionName = "1.0.6"
         multiDexEnabled = true
     }
@@ -68,4 +68,10 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging")
 
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+// >> GIT_ALL_IN_ONE:preBuildStartApi// << GIT_ALL_IN_ONE:preBuildStartApi
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
 }
